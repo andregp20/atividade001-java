@@ -1,14 +1,14 @@
+import java.util.Scanner;
+
 public class Atividade001 {
 
     public static void main(String[] args) {
 
-        if (args.length == 0) {
-            System.out.println("Use: java Atividade001 \"seu texto aqui\"");
-            return;
-        }
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Digite o texto: ");
+        String texto = scanner.nextLine();
 
-        String texto = String.join(" ", args);
-        texto = texto.replaceAll("[^a-zA-Z ]", "");
+        texto = texto.replaceAll("[^a-zA-ZÀ-ÿ ]", "");
 
         String[] palavras = texto.trim().split("\\s+");
 
@@ -24,7 +24,7 @@ public class Atividade001 {
             int tamanho = palavra.length();
 
             for (char c : palavra.toLowerCase().toCharArray()) {
-                if ("aeiou".indexOf(c) != -1) {
+                if ("aeiouáéíóúâêîôûãõàèìòùäëïöü".indexOf(c) != -1) {
                     totalVogais++;
                 }
             }
@@ -37,5 +37,7 @@ public class Atividade001 {
         System.out.println("Quantidade de vogais: " + totalVogais);
         System.out.println("Palavras com letras PAR: " + palavrasPar);
         System.out.println("Palavras com letras ÍMPAR: " + palavrasImpar);
+
+        scanner.close();
     }
 }
